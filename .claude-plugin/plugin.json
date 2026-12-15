@@ -1,0 +1,25 @@
+{
+  "name": "protoface",
+  "version": "1.0.0",
+  "description": "Generate AI video, images, audio, and 3D media across 500+ frontier models on Protoface using protoface-mcp and the public catalog/pricing feeds.",
+  "author": {
+    "name": "Protoface Team",
+    "url": "https://protoface.com"
+  },
+  "homepage": "https://docs.protoface.com/reference/mcp",
+  "repository": "https://github.com/protoface-ai/agent-skills",
+  "license": "Apache-2.0",
+  "keywords": [
+    "protoface",
+    "ai-video",
+    "ai-image",
+    "seedance",
+    "kling",
+    "minimax",
+    "ltx",
+    "mcp",
+    "media-generation"
+  ],
+  "skills": "./skills/",
+  "mcpServers": "./mcp.json"
+}

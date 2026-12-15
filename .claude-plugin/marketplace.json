@@ -1,0 +1,19 @@
+{
+  "name": "protoface-agent-skills",
+  "owner": {
+    "name": "Protoface Team",
+    "url": "https://protoface.com"
+  },
+  "metadata": {
+    "description": "Official Protoface Agent Skills and MCP bundle for generative video, image, audio, and 3D inference."
+  },
+  "plugins": [
+    {
+      "name": "protoface",
+      "source": "./",
+      "description": "Generate AI video, images, audio, and 3D media across 500+ frontier models on Protoface.",
+      "version": "1.0.0",
+      "category": "media"
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+name: Validate Agent Skills
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Validate manifests and SKILL.md frontmatter
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+
+          root = Path(".")
+          json_files = [
+              "plugin.json",
+              "mcp.json",
+              ".claude-plugin/plugin.json",
+              ".claude-plugin/marketplace.json",
+              ".codex-plugin/plugin.json",
+          ]
+          for rel in json_files:
+              data = json.loads((root / rel).read_text(encoding="utf-8"))
+              assert isinstance(data, dict) and data, f"invalid JSON object: {rel}"
+
+          skill_path = root / "skills/protoface-media/SKILL.md"
+          text = skill_path.read_text(encoding="utf-8")
+          assert text.startswith("---\n"), "SKILL.md missing YAML frontmatter"
+          fm, body = text.split("\n---\n", 1)
+          assert "name: protoface-media" in fm, "SKILL.md name must match folder name"
+          assert "description:" in fm, "SKILL.md missing description"
+          assert "openclaw:" in fm, "SKILL.md missing ClawHub metadata.openclaw block"
+          assert len(body.strip()) > 200, "SKILL.md body unexpectedly short"
+          print("All manifests and SKILL.md validated successfully.")
+          PY

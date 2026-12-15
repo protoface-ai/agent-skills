@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "protoface": {
+      "command": "uvx",
+      "args": ["protoface-mcp@latest"],
+      "env": {
+        "PROTOFACE_API_KEY": "${PROTOFACE_API_KEY}"
+      }
+    }
+  }
+}
