@@ -6,7 +6,8 @@ Generate video with **Seedance 2.5, Seedance 2.5 Flash, Kling 4.0, HappyWan, Wan
 
 - Get a **free** API key (50 monthly credits, no credit card required) at [protoface.com](https://protoface.com/?utm_source=github&utm_medium=referral&utm_campaign=github_docs&utm_content=agent-skills).
 - Read the developer docs at [docs.protoface.com](https://docs.protoface.com/reference/mcp?utm_source=github&utm_medium=referral&utm_campaign=github_docs&utm_content=agent-skills).
-- Inspect live models and USD rates with **no API key required**:
+- Connect or inspect live models and USD rates with **no API key required**:
+  - Hosted Remote MCP (Streamable HTTP): `https://api.protoface.com/mcp` ([server card](https://api.protoface.com/.well-known/mcp/server-card.json))
   - Model catalog & JSON Schemas: [`https://api.protoface.com/v1/models`](https://api.protoface.com/v1/models)
   - Machine-readable pricing (JSON): [`https://api.protoface.com/v1/pricing.json`](https://api.protoface.com/v1/pricing.json)
   - Machine-readable pricing (CSV): [`https://api.protoface.com/v1/pricing.csv`](https://api.protoface.com/v1/pricing.csv)
@@ -30,13 +31,48 @@ This repository ships standard `skills/protoface-media/SKILL.md` along with plug
 
 ### Register the Protoface MCP server
 
-The companion skill teaches your agent how to discover model schemas, check quotas, submit async runs, poll efficiently, and download outputs via [`protoface-mcp`](https://pypi.org/project/protoface-mcp/).
+Choose either the **hosted remote MCP** (no local install) or the **local stdio server** ([`protoface-mcp`](https://pypi.org/project/protoface-mcp/), Python 3.10+, which adds local-disk `upload_asset` and `download_asset`).
 
-Requires [uv](https://docs.astral.sh/uv/) and a `PROTOFACE_API_KEY` from [app.protoface.com](https://app.protoface.com):
+Read-only discovery tools (`list_models`, `get_model`, `get_pricing` on hosted MCP, `list_billing_plans`, `get_status`) work without an API key. For generation runs and account quota/usage, export a `PROTOFACE_API_KEY` from [app.protoface.com](https://app.protoface.com):
 
 ```bash
 export PROTOFACE_API_KEY="sk_live_..."
 ```
+
+#### Option 1: Hosted Remote MCP (no local install)
+
+**Claude Code:**
+
+```bash
+claude mcp add --transport http --scope user protoface https://api.protoface.com/mcp \
+  --header "Authorization: Bearer $PROTOFACE_API_KEY"
+```
+
+**Codex:**
+
+```bash
+codex mcp add protoface --url https://api.protoface.com/mcp \
+  --bearer-token-env-var PROTOFACE_API_KEY
+```
+
+**Cursor** (`~/.cursor/mcp.json`):
+
+```json
+{
+  "mcpServers": {
+    "protoface": {
+      "url": "https://api.protoface.com/mcp",
+      "headers": {
+        "Authorization": "Bearer ${env:PROTOFACE_API_KEY}"
+      }
+    }
+  }
+}
+```
+
+#### Option 2: Local stdio MCP (`uvx protoface-mcp@latest`, Python 3.10+)
+
+Requires [uv](https://docs.astral.sh/uv/) and adds `upload_asset` / `download_asset` for local files:
 
 **Claude Code:**
 
@@ -75,7 +111,7 @@ codex mcp add protoface --env PROTOFACE_API_KEY="$PROTOFACE_API_KEY" -- uvx prot
 
 | Skill | Path | Purpose |
 | --- | --- | --- |
-| `protoface-media` | `skills/protoface-media/SKILL.md` | Schema-safe discovery, pricing checks, asset uploads, async run submission (`economy_mode` + `idempotency_key`), lightweight status polling, and output downloads across 500+ Protoface video, image, audio, and 3D models. |
+| `protoface-media` | `skills/protoface-media/SKILL.md` | Schema-safe discovery, live pricing checks, asset uploads, async run submission (`economy_mode` + `idempotency_key`), lightweight status polling, and output downloads across 500+ Protoface video, image, audio, and 3D models. |
 
 ## Related Protoface Resources
 

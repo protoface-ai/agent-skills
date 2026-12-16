@@ -18,17 +18,25 @@ metadata:
 
 # Protoface media generation
 
-Uses the `protoface` MCP server (`uvx protoface-mcp@latest`) and a `PROTOFACE_API_KEY`.
-If the MCP tools are not installed, point the user to
-https://docs.protoface.com/reference/mcp (or use the unauthenticated REST discovery
-endpoints below for read-only catalog and price lookups).
+Uses the `protoface` MCP server — either the hosted Streamable-HTTP server at
+`https://api.protoface.com/mcp` (zero local install; pass
+`Authorization: Bearer sk_live_…` for generation runs) or the local stdio
+server (`uvx protoface-mcp@latest`, Python 3.10+, which adds local-disk
+`upload_asset` and `download_asset`). If the MCP tools are not installed,
+point the user to https://docs.protoface.com/reference/mcp (or use the
+unauthenticated REST discovery endpoints below for read-only catalog and
+price lookups).
 
 ## Public discovery & pricing (no API key required)
 
 Before spending credits — or even before the user has configured an API key — you
-can query Protoface's live catalog and USD rate cards directly (all support `gzip`
-and `ETag` conditional requests):
+can call `list_models`, `get_model`, `get_pricing` (hosted MCP),
+`list_billing_plans`, and `get_status`, or query Protoface's live catalog and
+USD rate cards directly (all REST feeds support `gzip` and `ETag` conditional
+requests):
 
+- Hosted Remote MCP (Streamable HTTP): `POST https://api.protoface.com/mcp`
+  (discovery card: `GET https://api.protoface.com/.well-known/mcp/server-card.json`)
 - Full model catalog & JSON Schemas: `GET https://api.protoface.com/v1/models`
 - Single model contract: `GET https://api.protoface.com/v1/models/{model_id}`
 - Machine-readable pricing (JSON): `GET https://api.protoface.com/v1/pricing.json`
