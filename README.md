@@ -2,7 +2,13 @@
 
 Official **Agent Skills** and **MCP plugin bundle** for generating AI video, images, audio, speech, music, and 3D assets with the [Protoface API](https://protoface.com/?utm_source=github&utm_medium=referral&utm_campaign=github_docs&utm_content=agent-skills) — compatible with **Claude Code, Codex, Cursor, Gemini CLI, OpenClaw / ClawHub, Kiro, Windsurf, Copilot CLI**, and any [Agent Skills](https://agentskills.io) client.
 
-Generate video with **Seedance 2.5, Seedance 2.5 Flash, Kling 4.0, HappyWan, Wan 3.0, MiniMax H3, LTX 2.5 Fast, Veo, and Runway**. Generate and edit images with **Nano Banana 3, FLUX, GPT Image, Qwen Image, and Seedream**, plus **speech, music, and 3D models** — **500+ generative media models behind one API key** at `$0.01` per credit with a **0% platform fee** and no subscription required.
+## About Protoface
+
+Protoface provides low-cost APIs for frontier LLMs, generative media, and realtime avatars. Power coding agents, generate video, images, audio, and 3D assets, or add a live avatar to your voice agent—all with one API key. Pay as you go, with no required subscription.
+
+For text generation and coding agents, start with [LLM Quickstart](https://docs.protoface.com/guides/llm-inference).
+
+This bundle connects your agent to Protoface's media generation tools. Generate video with **Seedance 2.5, Kling 4.0, HappyWan, MiniMax H3, and more**; generate and edit images with **Nano Banana 3, FLUX, GPT Image, and Qwen Image**; or create **speech, music, and 3D assets**.
 
 - Get a **free** API key (50 monthly credits, no credit card required) at [protoface.com](https://protoface.com/?utm_source=github&utm_medium=referral&utm_campaign=github_docs&utm_content=agent-skills).
 - Read the developer docs at [docs.protoface.com](https://docs.protoface.com/reference/mcp?utm_source=github&utm_medium=referral&utm_campaign=github_docs&utm_content=agent-skills).
@@ -14,7 +20,7 @@ Generate video with **Seedance 2.5, Seedance 2.5 Flash, Kling 4.0, HappyWan, Wan
 
 ## Install
 
-### One-line install (Claude Code, Codex, Cursor, Copilot CLI, OpenCode, Gemini CLI, and more)
+### One-Line Install (Claude Code, Codex, Cursor, Copilot CLI, OpenCode, Gemini CLI, and More)
 
 ```bash
 npx skills add protoface-ai/agent-skills
@@ -29,7 +35,7 @@ This repository ships standard `skills/protoface-media/SKILL.md` along with plug
 - **Codex:** `.codex-plugin/plugin.json`
 - **OpenClaw / ClawHub:** `metadata.openclaw` runtime declarations inside `skills/protoface-media/SKILL.md`
 
-### Register the Protoface MCP server
+### Register the Protoface MCP Server
 
 Choose either the **hosted remote MCP** (no local install) or the **local stdio server** ([`protoface-mcp`](https://pypi.org/project/protoface-mcp/), Python 3.10+, which adds local-disk `upload_asset` and `download_asset`).
 
@@ -39,7 +45,7 @@ Read-only discovery tools (`list_models`, `get_model`, `get_pricing` on hosted M
 export PROTOFACE_API_KEY="sk_live_..."
 ```
 
-#### Option 1: Hosted Remote MCP (no local install)
+#### Option 1: Hosted Remote MCP (No Local Install)
 
 **Claude Code:**
 
@@ -70,7 +76,7 @@ codex mcp add protoface --url https://api.protoface.com/mcp \
 }
 ```
 
-#### Option 2: Local stdio MCP (`uvx protoface-mcp@latest`, Python 3.10+)
+#### Option 2: Local Stdio MCP (`uvx protoface-mcp@latest`, Python 3.10+)
 
 Requires [uv](https://docs.astral.sh/uv/) and adds `upload_asset` / `download_asset` for local files:
 
